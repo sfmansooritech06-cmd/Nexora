@@ -1,0 +1,164 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXORA - Login</title>
+
+    <link rel="stylesheet" href="{% static 'login.css' %}">
+</head>
+<body>
+
+<main class="login-page">
+
+    <!-- LEFT SECTION -->
+    <section class="brand-panel">
+
+        <div class="brand">
+            <div class="logo-mark">N</div>
+
+            <div class="brand-copy">
+                <h2>NEXORA</h2>
+                <p>Connect Beyond Limits.</p>
+            </div>
+        </div>
+
+        <div class="brand-visual">
+            <div class="visual-content">
+                <div class="logo-mark large">N</div>
+                <h2>NEXORA Edge Network</h2>
+            </div>
+        </div>
+
+        <div class="brand-description">
+            <h1>Real-time communication, built for clarity.</h1>
+
+            <p>
+                Instant messaging, group channels, and crystal-clear
+                voice in one bright, focused workspace.
+            </p>
+
+            <div class="status-line">
+                <span class="status-dot"></span>
+                All global edge relays operational • 99.99% uptime
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- RIGHT SECTION -->
+    <section class="form-panel">
+
+        <div class="login-card">
+
+            <div class="card-header">
+                <h1>Welcome back</h1>
+                <p>Sign in to continue to your NEXORA workspace.</p>
+            </div>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <!-- EMAIL -->
+                <div class="form-group">
+                    <label>Email address</label>
+
+                    <div class="input-wrap">
+                        <span class="field-icon">✉</span>
+
+                        <input
+                            type="email"
+                            name="email"
+                            placeholder="alex@nexora.io"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <!-- PASSWORD -->
+                <div class="form-group">
+                    <label>Password</label>
+
+                    <div class="input-wrap">
+                        <span class="field-icon">🔒</span>
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="••••••••••"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="password-toggle"
+                            onclick="togglePassword()"
+                        >👁</button>
+                    </div>
+                </div>
+
+                <!-- OPTIONS -->
+                <div class="form-options">
+
+                    <label class="remember-option">
+                        <input type="checkbox" name="remember" checked>
+                        Remember me
+                    </label>
+
+                   <a href="#">Forgot password?</a>
+                        Forgot password?
+                    </a>
+
+                </div>
+
+                <!-- SIGN IN -->
+                <button type="submit" class="primary-button">
+                    Sign in
+                </button>
+
+            </form>
+
+            <!-- DIVIDER -->
+            <div class="separator">
+                <span>or continue with</span>
+            </div>
+
+            <!-- GOOGLE -->
+            <a href="#" class="google-button">
+                <span class="google-g">G</span>
+                Sign in with Google
+            </a>
+
+            <!-- SIGN UP -->
+            <p class="signup-text">
+                New to NEXORA?
+                <a href="#">Create account</a>
+            </p>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<script>
+function togglePassword() {
+
+    let password = document.getElementById("password");
+
+    if (password.type === "password") {
+        password.type = "text";
+    } else {
+        password.type = "password";
+    }
+
+}
+</script>
+
+</body>
+</html>
