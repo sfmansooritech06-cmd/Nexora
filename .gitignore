@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+frontend/.venv/
+
+# Django
+*.sqlite3
+media/
+
+# Environment
+.env
+.env.*
+
+# Cache
+.pytest_cache/
+.mypy_cache/
+
+# Node
+node_modules/
+dist/
