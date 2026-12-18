@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NEXORA - Login</title>
 
-    <link rel="stylesheet" href="{% static 'login.css' %}">
+    <link rel="stylesheet" href="{% static 'css/login.css' %}">
 </head>
 <body>
 
@@ -17,7 +17,11 @@
     <section class="brand-panel">
 
         <div class="brand">
-            <div class="logo-mark">N</div>
+            <div class="logo-mark">
+                <img src="{% static 'images/nexora-logo.png' %}"
+                   alt="NEXORA Logo"
+                   class="nexora-logo">
+            </div>
 
             <div class="brand-copy">
                 <h2>NEXORA</h2>
@@ -27,7 +31,9 @@
 
         <div class="brand-visual">
             <div class="visual-content">
-                <div class="logo-mark large">N</div>
+                <img src="{% static 'images/nexora-logo.png' %}"
+                   alt="NEXORA Logo"
+                   class="nexora-logo">
                 <h2>NEXORA Edge Network</h2>
             </div>
         </div>

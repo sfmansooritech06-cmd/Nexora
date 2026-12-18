@@ -17,6 +17,13 @@ body {
     min-height: 100vh;
 }
 
+/*Nexora Logo*/
+.nexora-logo {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+}
+
 /* LEFT PANEL */
 
 .brand-panel {
