@@ -9,6 +9,7 @@ body {
     font-family: Arial, sans-serif;
     color: #101d3b;
     background: white;
+    
 }
 
 .login-page {
@@ -404,4 +405,7 @@ body {
         font-size: 12px;
     }
 
+    .login-page {
+    background: red !important;
+}
 }
