@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     'corsheaders',
     'channels',
     'users',
+    'accounts',
 
 ]
 
@@ -58,7 +59,7 @@ MIDDLEWARE = [
 ]
 
 
-
+CORS_ALLOW_ALL_ORIGINS = True
 ROOT_URLCONF = 'config.urls'
 
 TEMPLATES = [
@@ -135,6 +136,8 @@ STATIC_URL = 'static/'
 STATICFILES_DIRS = [
     BASE_DIR / 'static',
 ]
+
+STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 
 # Email

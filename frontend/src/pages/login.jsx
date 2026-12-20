@@ -1,5 +1,5 @@
 
-import React, { useState } from "react";
+import { useState } from "react";
 import "./login.css";
 
 // Agar logo public folder mein hai toh:

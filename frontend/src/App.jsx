@@ -1,8 +1,18 @@
-import React from 'react';
-import Login from './pages/login.jsx';
+import { Routes, Route, Navigate } from "react-router-dom";
+
+import Login from "./pages/login.jsx";
+import Signup from "./pages/signup.jsx";
+import Dashboard from "./pages/dashboard.jsx";
 
 function App() {
-    return <Login />;
+    return (
+        <Routes>
+            <Route path="/" element={<Navigate to="/login" replace />} />
+            <Route path="/login" element={<Login />} />
+            <Route path="/signup" element={<Signup />} />
+            <Route path="/dashboard" element={<Dashboard />} />
+        </Routes>
+    );
 }
 
 export default App;
