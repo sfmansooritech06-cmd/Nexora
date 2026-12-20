@@ -1,0 +1,411 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: #101d3b;
+    background: white;
+    
+}
+
+.login-page {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 100vh;
+}
+
+/*Nexora Logo*/
+.nexora-logo {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+}
+
+/* LEFT PANEL */
+
+.brand-panel {
+    padding: 35px 5.8%;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-mark {
+    width: 45px;
+    height: 45px;
+    border: 2px solid #c2c0ff;
+    border-radius: 14px;
+    background: #f3f3ff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #6255ff;
+    font-size: 26px;
+    font-weight: bold;
+}
+
+.brand-copy h2 {
+    font-size: 23px;
+}
+
+.brand-copy p {
+    color: #536789;
+    font-size: 13px;
+    margin-top: 3px;
+}
+
+/* BRAND VISUAL */
+
+.brand-visual {
+    min-height: 360px;
+    margin-top: 22px;
+    border: 1px solid #e6e8f1;
+    border-radius: 24px;
+    background: linear-gradient(
+        145deg,
+        #f6f4ff,
+        #edf5ff
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 1px 3px #ddd;
+}
+
+.visual-content {
+    text-align: center;
+}
+
+.logo-mark.large {
+    width: 68px;
+    height: 68px;
+    margin: auto;
+    font-size: 38px;
+    border-radius: 22px;
+}
+
+.visual-content h2 {
+    margin-top: 14px;
+    font-size: 19px;
+}
+
+/* DESCRIPTION */
+
+.brand-description {
+    margin-top: 17px;
+}
+
+.brand-description h1 {
+    font-size: 23px;
+    margin-bottom: 7px;
+}
+
+.brand-description p {
+    font-size: 15px;
+    color: #536789;
+    line-height: 1.4;
+}
+
+.status-line {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+    color: #536789;
+    font-size: 13px;
+}
+
+.status-dot {
+    height: 11px;
+    width: 11px;
+    border-radius: 50%;
+    background: #159447;
+    flex-shrink: 0;
+}
+
+/* RIGHT PANEL */
+
+.form-panel {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 6%;
+    border-left: 1px solid #e9eaf2;
+    background: linear-gradient(
+        135deg,
+        #fafbff,
+        #f4f1ff
+    );
+}
+
+/* LOGIN CARD */
+
+.login-card {
+    width: 100%;
+    max-width: 450px;
+    padding: 30px;
+    border: 1px solid #e8e9f1;
+    border-radius: 24px;
+    background: white;
+    box-shadow: 0 2px 4px #ddd;
+}
+
+.card-header {
+    margin-bottom: 24px;
+}
+
+.card-header h1 {
+    font-size: 30px;
+    margin-bottom: 7px;
+}
+
+.card-header p {
+    font-size: 14px;
+    color: #536789;
+    line-height: 1.5;
+}
+
+/* INPUT FIELDS */
+
+.form-group {
+    margin-bottom: 17px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 7px;
+    font-size: 13px;
+}
+
+.input-wrap {
+    position: relative;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    border: 1px solid #d4d9eb;
+    border-radius: 14px;
+    background: #f8f9ff;
+}
+
+.input-wrap:focus-within {
+    border-color: #756bff;
+    box-shadow: 0 0 0 3px #756bff20;
+}
+
+.input-wrap input {
+    width: 100%;
+    height: 100%;
+    padding: 0 45px;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 14px;
+    color: #101d3b;
+}
+
+.input-wrap input::placeholder {
+    color: #101d3b;
+}
+
+.field-icon {
+    position: absolute;
+    left: 13px;
+    font-size: 19px;
+    color: #647795;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 12px;
+    border: none;
+    background: transparent;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+/* REMEMBER ME */
+
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin: 2px 0 18px;
+    font-size: 13px;
+}
+
+.remember-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #536789;
+}
+
+.remember-option input {
+    accent-color: #1684ed;
+    width: 14px;
+    height: 14px;
+}
+
+.form-options a,
+.signup-text a {
+    color: #5145ff;
+    text-decoration: none;
+}
+
+.form-options a:hover,
+.signup-text a:hover {
+    text-decoration: underline;
+}
+
+/* SIGN IN BUTTON */
+
+.primary-button {
+    width: 100%;
+    height: 46px;
+    border: none;
+    border-radius: 14px;
+    background: #5145e8;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.primary-button:hover {
+    background: #4035d2;
+}
+
+/* SEPARATOR */
+
+.separator {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin: 23px 0;
+    color: #536789;
+    font-size: 13px;
+}
+
+.separator::before,
+.separator::after {
+    content: "";
+    height: 1px;
+    flex: 1;
+    background: #e6e9f2;
+}
+
+/* GOOGLE BUTTON */
+
+.google-button {
+    height: 47px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    border: 1px solid #d4d9eb;
+    border-radius: 14px;
+    color: #101d3b;
+    text-decoration: none;
+    font-size: 14px;
+    background: white;
+    transition: 0.3s;
+}
+
+.google-button:hover {
+    background: #f8f9ff;
+}
+
+.google-g {
+    color: #ea4335;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* SIGNUP */
+
+.signup-text {
+    margin-top: 24px;
+    text-align: center;
+    color: #536789;
+    font-size: 14px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1050px) {
+
+    .brand-panel {
+        padding: 30px 5%;
+    }
+
+    .brand-visual {
+        min-height: 320px;
+    }
+
+    .login-card {
+        padding: 25px;
+    }
+
+}
+
+@media (max-width: 760px) {
+
+    .login-page {
+        grid-template-columns: 1fr;
+    }
+
+    .brand-panel {
+        padding: 25px 20px 10px;
+    }
+
+    .brand-visual {
+        min-height: 200px;
+        margin-top: 20px;
+    }
+
+    .brand-description h1 {
+        font-size: 21px;
+    }
+
+    .brand-description p {
+        font-size: 14px;
+    }
+
+    .form-panel {
+        padding: 25px 18px 30px;
+        border: none;
+    }
+
+    .login-card {
+        padding: 25px 20px;
+    }
+
+}
+
+@media (max-width: 380px) {
+
+    .login-card {
+        padding: 22px 16px;
+    }
+
+    .form-options {
+        font-size: 12px;
+    }
+
+    .login-page {
+    background: red !important;
+}
+}
