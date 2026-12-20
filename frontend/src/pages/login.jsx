@@ -3,7 +3,7 @@ import { useState } from "react";
 import "./login.css";
 
 // Agar logo public folder mein hai toh:
-const logo = "/public/images/nexora-logo.png";
+const logo = "/Images/nexora-logo.png";
 
 function Login() {
 

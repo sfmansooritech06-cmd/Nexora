@@ -2,6 +2,8 @@
 import { useState } from "react";
 import "./signup.css";
 
+const logo = "/Images/nexora-logo.png";
+
 const Signup = () => {
 
   const [showPassword, setShowPassword] = useState(false);
@@ -43,7 +45,13 @@ const Signup = () => {
       <section className="signup-left">
 
         <div className="signup-brand">
-          <div className="signup-logo">N</div>
+          <div className="signup-logo">
+            <img
+                            src={logo}
+                            alt="NEXORA Logo"
+                            className="nexora-logo"
+                        />
+          </div>
 
           <div>
             <h2>NEXORA</h2>
@@ -54,7 +62,13 @@ const Signup = () => {
         <div className="signup-visual">
 
           <div className="visual-content">
-            <div className="visual-logo">N</div>
+            <div className="visual-logo">
+               <img
+                            src={logo}
+                            alt="NEXORA Logo"
+                            className="nexora-logo"
+                        />
+            </div>
             <h3>NEXORA Edge Network</h3>
           </div>
 
