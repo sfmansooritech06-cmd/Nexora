@@ -1,47 +1,93 @@
-from django.shortcuts import render, redirect
 from django.contrib.auth import get_user_model, authenticate, login
-from django.contrib import messages
+from rest_framework.decorators import api_view
+from rest_framework.response import Response
+from rest_framework import status
 
 User = get_user_model()
 
 
+@api_view(['POST'])
 def login_view(request):
-    if request.method == 'POST':
-        username = request.POST.get('username')
-        password = request.POST.get('password')
+    email = request.data.get('email')
+    password = request.data.get('password')
 
-        user = authenticate(
-            request,
-            username=username,
-            password=password
+    if not email or not password:
+        return Response(
+            {'message': 'Email and password are required'},
+            status=status.HTTP_400_BAD_REQUEST
         )
 
-        if user is not None:
-            login(request, user)
-            return redirect('home')
+    # Email se user dhundhna
+    try:
+        user_obj = User.objects.get(email=email)
+    except User.DoesNotExist:
+        return Response(
+            {'message': 'Invalid email or password'},
+            status=status.HTTP_401_UNAUTHORIZED
+        )
 
-        messages.error(request, 'Invalid username or password')
+    user = authenticate(request, username=user_obj.username, password=password)
 
-    return render(request, 'login.html')
+    if user is not None:
+        login(request, user)
+        return Response(
+            {
+                'message': 'Login successful!',
+                'user': {
+                    'id': user.id,
+                    'username': user.username,
+                    'email': user.email,
+                }
+            },
+            status=status.HTTP_200_OK
+        )
+
+    return Response(
+        {'message': 'Invalid email or password'},
+        status=status.HTTP_401_UNAUTHORIZED
+    )
 
 
+@api_view(['POST'])
 def signup_view(request):
-    if request.method == 'POST':
-        username = request.POST.get('username')
-        email = request.POST.get('email')
-        password = request.POST.get('password')
+    full_name = request.data.get('full_name', '')
+    username = request.data.get('username')
+    email = request.data.get('email')
+    password = request.data.get('password')
 
-        if User.objects.filter(username=username).exists():
-            messages.error(request, 'Username already exists')
-            return redirect('signup')
-
-        User.objects.create_user(
-            username=username,
-            email=email,
-            password=password
+    if not username or not email or not password:
+        return Response(
+            {'message': 'Username, email, and password are required'},
+            status=status.HTTP_400_BAD_REQUEST
         )
 
-        messages.success(request, 'Account created successfully!')
-        return redirect('login')
+    if User.objects.filter(username=username).exists():
+        return Response(
+            {'message': 'Username already exists'},
+            status=status.HTTP_400_BAD_REQUEST
+        )
 
-    return render(request, 'signup.html')
+    if User.objects.filter(email=email).exists():
+        return Response(
+            {'message': 'Email already exists'},
+            status=status.HTTP_400_BAD_REQUEST
+        )
+
+    user = User.objects.create_user(
+        username=username,
+        email=email,
+        password=password,
+        first_name=full_name
+    )
+
+    return Response(
+        {
+            'message': 'Account created successfully!',
+            'user': {
+                'id': user.id,
+                'username': user.username,
+                'email': user.email,
+            }
+        },
+        status=status.HTTP_201_CREATED
+    )
